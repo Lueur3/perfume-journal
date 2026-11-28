@@ -1,7 +1,7 @@
 # Perfume Journal
 
-A personal perfume collection and wearing journal, currently available through
-an HTTP API with interactive Swagger documentation.
+A personal perfume collection and wearing journal with an HTTP API and a web
+interface for browsing the collection and its history.
 
 A **perfume** describes a fragrance. A **collection item** is a physical sample
 or bottle of that perfume. A **wearing** records when an item was worn, with an
@@ -66,6 +66,24 @@ uv run uvicorn perfume_journal.api:app --reload
 Open the [interactive API documentation](http://127.0.0.1:8000/docs) to send
 requests and inspect responses. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json)
 describes the endpoints, fields, and validation rules.
+
+### Open the web interface
+
+The web interface supports browsing and searching the collection, reading
+fragrance details and history, and switching between light and dark themes.
+Editing is currently available through the API documentation.
+
+With the API running, use a second terminal:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Node.js 22.12 or later on the 22.x release line is required. Open the address
+printed by Vite, normally `http://127.0.0.1:5173`. See the
+[frontend guide](frontend/README.md) for checks, structure, and build details.
 
 ## First use
 

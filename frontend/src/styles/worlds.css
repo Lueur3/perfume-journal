@@ -1,0 +1,150 @@
+/* Related worlds: a daylight book and a nocturnal botanical collection. */
+.herbarium-plate,.night-caption{display:none!important}
+.world-switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--rule);margin-left:20px}
+.world-switch button{min-height:44px;padding:9px 13px;display:inline-flex;align-items:center;gap:9px;font:11px/1.3 var(--ui);white-space:nowrap;color:var(--muted)}
+.world-switch button[aria-pressed=true]{background:var(--wine);color:var(--field)}
+.world-mark{width:12px;height:12px;display:inline-block;border:1px solid currentColor;border-radius:50%;position:relative;flex-shrink:0}
+.book-mark::after{content:"";position:absolute;inset:3px;border-radius:50%;background:currentColor}
+.night-mark{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+[data-world=herbarium]{
+ color-scheme:dark;--paper:#13211c;--ink:#e4e7d9;--muted:#acb9a8;--rule:#566653;--faint:#35493c;--wine:#d2b58b;--gold:#b5c4a6;--field:#1a2b23;
+}
+[data-world=herbarium] body::before{opacity:.04}
+[data-world=herbarium] body::after{box-shadow:inset 0 0 120px #020d0733}
+[data-world=herbarium] .study-strip{color:var(--muted);background:#101c17;border-bottom-color:#35493c}
+[data-world=herbarium] .masthead{border-bottom:1px solid var(--rule)}
+[data-world=herbarium] .masthead nav a{border-bottom-color:#a0b596}
+[data-world=herbarium] .identity-name{letter-spacing:.4px}
+[data-world=herbarium] .monogram{color:#d2b58b;outline-color:#64705a;border-color:#64705a}
+[data-world=herbarium] .world-switch{border-color:#566653}
+[data-world=herbarium] .world-switch button[aria-pressed=true]{background:#c0ceb1;color:#19261e}
+[data-world=herbarium] .world-switch button:hover:not([aria-pressed=true]){background:#263a2e;color:var(--ink)}
+[data-world=herbarium] .book-plate,[data-world=herbarium] .day-caption{display:none!important}
+[data-world=herbarium] .herbarium-plate,[data-world=herbarium] .night-caption{display:block!important}
+[data-world=herbarium] .detail-hero{grid-template-columns:minmax(0,1fr) minmax(250px,.83fr);gap:45px;min-height:407px;padding-top:20px;padding-bottom:24px}
+[data-world=herbarium] h1{font-style:italic;color:#e8e8d7;font-size:clamp(70px,7.6vw,113px)}
+[data-world=herbarium] .hero-brand{letter-spacing:4px;color:#a9ba9e}
+[data-world=herbarium] .eyebrow{color:#d2b58b;letter-spacing:2.4px}
+[data-world=herbarium] .hero-sub{color:#bac6af}
+[data-world=herbarium] .hero-actions{margin-top:27px}
+[data-world=herbarium] .engraving{padding:0 0 0 35px;border-left:1px solid var(--faint);margin:0}
+[data-world=herbarium] .engraving img.herbarium-plate{width:100%;height:300px;opacity:1}
+[data-world=herbarium] .engraving figcaption{color:#c1c8b2;font-style:normal;font-variant:small-caps;letter-spacing:2px;font-size:12px;margin-top:8px}
+[data-world=herbarium] .flourish{margin-bottom:34px;color:#a1b595}
+[data-world=herbarium] .flourish::before,[data-world=herbarium] .flourish::after{background:var(--faint)}
+[data-world=herbarium] .chapter-row{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:35px;margin-bottom:58px;align-items:start}
+[data-world=herbarium] .chapter{padding:25px 27px 29px}
+[data-world=herbarium] .chapter:first-child{background:#1a2a22;border:1px solid var(--rule);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px #364b3b}
+[data-world=herbarium] .chapter+.chapter::before{display:none}
+[data-world=herbarium] .chapter-title{padding-bottom:20px;border-bottom-color:var(--rule)}
+[data-world=herbarium] .chapter-title h2{font-size:29px}
+[data-world=herbarium] .chapter-kicker{font-size:9px;letter-spacing:1.8px;color:#adbaa4}
+[data-world=herbarium] .chapter-number{color:#c5ac83}
+[data-world=herbarium] .text-action{color:#d2b58b;border-bottom-color:#8a7959}
+[data-world=herbarium] .text-action:hover{color:#f5e6cb}
+[data-world=herbarium] .field-row{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom-color:#3c5040}
+[data-world=herbarium] .personal-fields .field-row{padding:10px 0;grid-template-columns:132px minmax(0,1fr)}
+[data-world=herbarium] .observation{border-left-color:#96ac85;padding-left:23px;margin-top:21px;margin-bottom:22px}
+[data-world=herbarium] .observation p{font-size:27px;line-height:1.55;color:#dbe3ce}
+[data-world=herbarium] .observation-label{color:#adbaa4}
+[data-world=herbarium] .button{border-color:#819173}
+[data-world=herbarium] .button:hover{background:#26392d}
+[data-world=herbarium] .button.primary{background:#c0ceb1;color:#19261e;border-color:#c0ceb1}
+[data-world=herbarium] .button.primary:hover{background:#d4dfc6}
+[data-world=herbarium] .item-status{color:#bbd4a8}
+[data-world=herbarium] .item-kind{color:#adbaa4}
+[data-world=herbarium] .section-head{border-top:1px solid #6d7a61}
+[data-world=herbarium] .section-head h2{font-style:italic}
+[data-world=herbarium] .history-row{border-bottom-color:#3c5040}
+[data-world=herbarium] .history-row time{color:#c1cbb6}
+[data-world=herbarium] .rating{color:#d2b58b}
+[data-world=herbarium] .colophon{border-top:1px solid #6d7a61}
+[data-world=herbarium] .colophon p{color:#cdd7c0}
+[data-world=herbarium] .footer-ornament{color:#a1b595}
+[data-world=herbarium] .collection-heading{text-align:left;position:relative;padding:54px 300px 45px 0;min-height:250px}
+[data-world=herbarium] .collection-heading::after{content:"";position:absolute;right:18px;top:16px;width:240px;height:220px;background:url("../assets/foliage-study.svg") center / contain no-repeat;opacity:.86;pointer-events:none}
+[data-world=herbarium] .collection-heading h1{font-size:clamp(64px,6.6vw,91px)}
+[data-world=herbarium] .collection-heading .lede{color:#b4c2aa}
+[data-world=herbarium] .collection-toolbar{border-top:1px solid var(--rule);border-bottom-color:#35493c}
+[data-world=herbarium] .collection-count{color:#b9c6af;letter-spacing:1.7px}
+[data-world=herbarium] .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+[data-world=herbarium] .perfume-card{min-height:295px;padding:26px 29px 23px;background:#1c2c23;border-color:#596a52}
+[data-world=herbarium] .perfume-card::before{border-color:#354c3b;inset:6px}
+[data-world=herbarium] .perfume-card::after{content:"";position:absolute;width:130px;height:205px;right:18px;bottom:17px;background:url("../assets/foliage-study.svg") center / contain no-repeat;opacity:.7;pointer-events:none}
+[data-world=herbarium] .perfume-card:nth-child(2n)::after{transform:scaleX(-1) rotate(-8deg);opacity:.5}
+[data-world=herbarium] .perfume-card:hover{background:#243a2c;border-color:#a6b896}
+[data-world=herbarium] .card-register{color:#bbc8b0;letter-spacing:2px;margin-bottom:32px;position:relative;z-index:1}
+[data-world=herbarium] .card-brand{color:#adbea0;max-width:72%;position:relative;z-index:1}
+[data-world=herbarium] .perfume-card h2{font-size:44px;font-style:italic;max-width:72%;position:relative;z-index:1}
+[data-world=herbarium] .card-bottom{color:#d2b58b;position:relative;z-index:1}
+[data-world=herbarium] .notice{color:#dbe3ce}
+[data-world=herbarium] .create-page h1{font-size:64px}
+[data-world=herbarium] .error{color:#f0b8a6}
+@media(max-width:1150px){
+ .masthead{gap:23px}
+ .world-switch{margin-left:0}.world-switch button{font-size:10px;padding:9px}
+ [data-world=herbarium] .chapter{padding:23px 22px}
+ [data-world=herbarium] .chapter-title{gap:9px}
+ [data-world=herbarium] .chapter-title h2{font-size:26px}
+ [data-world=herbarium] .field-row,[data-world=herbarium] .personal-fields .field-row{grid-template-columns:95px minmax(0,1fr);gap:12px}
+}
+@media(max-width:900px){
+ [data-world=herbarium] .chapter-row{grid-template-columns:1fr;gap:15px}
+ [data-world=herbarium] .chapter:first-child{padding:26px}
+ [data-world=herbarium] .chapter:nth-child(2){padding:22px 0}
+ [data-world=herbarium] .detail-hero{grid-template-columns:minmax(0,1fr) 225px;gap:20px;min-height:350px}
+ [data-world=herbarium] .engraving{padding-left:18px}
+ [data-world=herbarium] .engraving img.herbarium-plate{height:255px}
+ [data-world=herbarium] .chapter-title h2{font-size:30px}
+ [data-world=herbarium] .field-row,[data-world=herbarium] .personal-fields .field-row{grid-template-columns:130px minmax(0,1fr);gap:16px}
+ [data-world=herbarium] .collection-heading{padding-right:220px}
+ [data-world=herbarium] .collection-heading::after{width:190px;right:0}
+ [data-world=herbarium] .perfume-card h2{font-size:36px}
+ [data-world=herbarium] .perfume-card::after{width:100px;height:150px;right:10px;opacity:.45}
+}
+@media(max-width:760px){
+ .masthead{height:auto;min-height:166px;padding-top:25px;padding-bottom:17px;flex-wrap:wrap;gap:18px 12px}
+ .masthead nav{margin-left:auto;align-self:center}
+ .world-switch{width:100%;justify-content:center;margin:0;border-color:var(--faint)}
+ .world-switch button{flex:1;justify-content:center;font-size:11px}
+ [data-world=herbarium] .detail-hero{grid-template-columns:minmax(0,1fr) 150px;gap:15px;min-height:310px}
+ [data-world=herbarium] h1{font-size:70px;letter-spacing:-2px}
+ [data-world=herbarium] .hero-brand{font-size:11px;letter-spacing:2px}
+ [data-world=herbarium] .eyebrow{font-size:9px;letter-spacing:1.5px}
+ [data-world=herbarium] .engraving{padding-left:12px}
+ [data-world=herbarium] .engraving img.herbarium-plate{height:225px}
+ [data-world=herbarium] .engraving figcaption{font-size:9px;letter-spacing:1px}
+ [data-world=herbarium] .chapter{padding:20px}
+ [data-world=herbarium] .observation p{font-size:25px}
+ [data-world=herbarium] .collection-heading{padding-right:130px;min-height:220px}
+ [data-world=herbarium] .collection-heading h1{font-size:57px}
+ [data-world=herbarium] .collection-heading::after{width:135px;height:180px;top:30px;right:-10px;opacity:.7}
+ [data-world=herbarium] .card-grid{gap:18px}
+ [data-world=herbarium] .perfume-card{padding:24px;min-height:280px}
+ [data-world=herbarium] .perfume-card h2{font-size:34px;max-width:82%}
+ [data-world=herbarium] .perfume-card::after{opacity:.4;right:8px;bottom:8px}
+}
+@media(max-width:480px){
+ [data-world=herbarium] .detail-hero{grid-template-columns:1fr;gap:0;position:relative;min-height:325px;padding-top:22px;padding-bottom:34px}
+ [data-world=herbarium] .detail-hero>div{position:relative;z-index:1;padding-right:52px}
+ [data-world=herbarium] h1{font-size:64px;max-width:220px}
+ [data-world=herbarium] .engraving{position:absolute;right:-10px;bottom:34px;width:100px;padding:0;border:0;pointer-events:none}
+ [data-world=herbarium] .engraving img.herbarium-plate{height:180px;opacity:.75}
+ [data-world=herbarium] .engraving figcaption{display:none}
+ [data-world=herbarium] .hero-sub{max-width:215px}
+ [data-world=herbarium] .chapter:first-child{padding:21px 19px}
+ [data-world=herbarium] .chapter-title h2{font-size:25px}
+ [data-world=herbarium] .chapter-title{gap:6px}
+ [data-world=herbarium] .chapter-number{min-width:20px}
+ [data-world=herbarium] .field-row,[data-world=herbarium] .personal-fields .field-row{grid-template-columns:100px minmax(0,1fr);gap:10px}
+ [data-world=herbarium] .observation{padding-left:18px}
+ [data-world=herbarium] .card-grid{grid-template-columns:1fr}
+ [data-world=herbarium] .perfume-card{min-height:285px;padding:26px}
+ [data-world=herbarium] .perfume-card h2{font-size:43px;max-width:78%}
+ [data-world=herbarium] .perfume-card::after{width:120px;height:185px;opacity:.65;right:11px;bottom:12px}
+ [data-world=herbarium] .collection-heading{padding:35px 75px 27px 0;min-height:200px}
+ [data-world=herbarium] .collection-heading h1{font-size:53px;max-width:250px}
+ [data-world=herbarium] .collection-heading .lede{font-size:15px}
+ [data-world=herbarium] .collection-heading::after{width:105px;height:160px;top:40px;right:-15px;opacity:.5}
+ [data-world=herbarium] .create-page h1{font-size:48px}
+}
