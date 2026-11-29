@@ -1,7 +1,7 @@
 # Perfume Journal
 
-A personal perfume collection and wearing journal, currently available through
-an HTTP API with interactive Swagger documentation.
+A personal perfume collection and wearing journal with an HTTP API and a web
+interface for browsing the collection and its history.
 
 A **perfume** describes a fragrance. A **collection item** is a physical sample
 or bottle of that perfume. A **wearing** records when an item was worn, with an
@@ -67,7 +67,33 @@ Open the [interactive API documentation](http://127.0.0.1:8000/docs) to send
 requests and inspect responses. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json)
 describes the endpoints, fields, and validation rules.
 
+### Open the web interface
+
+The web interface supports browsing and searching the collection, reading history,
+creating fragrances, editing their basic fields and characteristics, and managing
+bottles, samples, and wearing entries. Fragrance cards without collection items
+can be deleted with confirmation. The interface has light and dark themes.
+
+With the API running, use a second terminal:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Use Node.js 22.x (22.12 or later) for the tested local setup. Open the address
+printed by Vite, normally `http://127.0.0.1:5173`. See the
+[frontend guide](frontend/README.md) for checks, structure, and build details.
+
 ## First use
+
+In the web interface, select **Add a fragrance**, save its brand and name, and
+add a bottle or sample inside the new card. Use **Record a wearing** to add a
+journal entry. Source characteristics and personal impressions can be edited
+independently in their own blocks. The interface is currently in English.
+
+### Through the API
 
 In `/docs`, expand an operation, select **Try it out**, enter its parameters and
 JSON body, then select **Execute**.
