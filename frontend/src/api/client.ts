@@ -11,8 +11,11 @@ export async function getJson<T>(path: string, signal: AbortSignal): Promise<T> 
 }
 
 export async function requestJson<T>(path: string, options: {
-  method?: 'POST' | 'PUT' | 'PATCH'; data?: unknown; signal?: AbortSignal;
+  method?: 'POST' | 'PUT' | 'PATCH' | 'DELETE'; data?: unknown; signal?: AbortSignal;
+  messages?: { notFound?: string; conflict?: string; uncertain?: string };
 } = {}): Promise<T> {
+  const uncertain = options.messages?.uncertain
+    ?? 'The save could not be confirmed. Your input is kept. Check the fragrance before trying again.';
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
@@ -25,13 +28,14 @@ export async function requestJson<T>(path: string, options: {
   } catch (error) {
     if (options.signal?.aborted) throw error;
     throw new ApiError(0, options.method
-      ? 'The save could not be confirmed. Your input is kept. Check the fragrance before trying again.'
+      ? uncertain
       : 'Cannot reach the journal. Check the connection and try again.');
   }
 
   if (!response.ok) {
     if (response.status === 409) {
-      throw new ApiError(409, 'A fragrance with this brand, name and concentration already exists.');
+      throw new ApiError(409, options.messages?.conflict
+        ?? 'A fragrance with this brand, name and concentration already exists.');
     }
     if (response.status === 422) {
       const fields: Record<string, string> = {};
@@ -47,17 +51,19 @@ export async function requestJson<T>(path: string, options: {
       throw new ApiError(422, 'Some values could not be accepted. Check the marked fields.', fields);
     }
     throw new ApiError(response.status, response.status === 404
-      ? 'This fragrance could not be found.'
-      : options.method ? 'The save could not be confirmed. Your input is kept. Check the fragrance before trying again.'
+      ? options.messages?.notFound ?? 'This fragrance could not be found.'
+      : options.method ? uncertain
       : 'The journal could not load your data. Please try again.');
   }
+
+  if (response.status === 204) return undefined as T;
 
   try {
     return await response.json() as T;
   } catch (error) {
     if (options.signal?.aborted) throw error;
     throw new ApiError(response.status, options.method
-      ? 'The save could not be confirmed. Your input is kept. Check the fragrance before trying again.'
+      ? uncertain
       : 'The journal received an unexpected response. Please try again.');
   }
 }

@@ -4,7 +4,8 @@ import { savePersonal, saveSource } from '../../api/perfumes';
 import type { PerfumePersonal, PerfumeSource } from '../../api/types';
 import { FieldError, FormFeedback } from '../../components/FormFeedback';
 import { useSave } from '../../components/useSave';
-import { changedFields, personalValues, sourceValues } from './formValues';
+import { personalValues, sourceValues } from './formValues';
+import { changedFields } from '../../components/formValues';
 import { longevityLabels, seasonLabels, sillageLabels, timeLabels } from './format';
 
 type Props = {

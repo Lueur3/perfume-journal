@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { basicValues, changedFields, personalValues, sourceValues } from './formValues';
+import { basicValues, personalValues, sourceValues } from './formValues';
+import { changedFields } from '../../components/formValues';
 
 describe('form payloads', () => {
   it('trims required text and clears empty concentration', () => {

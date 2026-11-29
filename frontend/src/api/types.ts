@@ -33,13 +33,19 @@ export interface Wearing {
   comment: string | null;
 }
 
-export interface CollectionItemDetails {
+export interface CollectionItem {
   id: number;
   perfume_id: number;
   kind: 'sample' | 'bottle';
   status: 'active' | 'archived';
   initial_volume_ml: number | null;
   acquired_on: string | null;
+}
+
+export type CollectionItemInput = Pick<CollectionItem, 'kind' | 'initial_volume_ml' | 'acquired_on'>;
+export type CollectionItemUpdate = Partial<CollectionItemInput & Pick<CollectionItem, 'status'>>;
+
+export interface CollectionItemDetails extends CollectionItem {
   wearings: Wearing[];
 }
 

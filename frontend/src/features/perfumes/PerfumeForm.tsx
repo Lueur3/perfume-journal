@@ -4,7 +4,8 @@ import { savePerfume } from '../../api/perfumes';
 import type { Perfume, PerfumeInput } from '../../api/types';
 import { FieldError, FormFeedback } from '../../components/FormFeedback';
 import { useSave } from '../../components/useSave';
-import { basicValues, changedFields } from './formValues';
+import { basicValues } from './formValues';
+import { changedFields } from '../../components/formValues';
 
 const empty: PerfumeInput = { brand: '', name: '', concentration: null };
 

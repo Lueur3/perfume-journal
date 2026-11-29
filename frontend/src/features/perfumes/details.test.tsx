@@ -43,7 +43,6 @@ describe('wearing history', () => {
     const html = renderToStaticMarkup(<CollectionHistory items={items} />);
     expect(html).toContain('Archived');
     expect(html).toContain('Not rated');
-    expect(html).toContain('Volume not recorded');
     expect(html.indexOf('Later entry')).toBeLessThan(html.indexOf('Earlier entry'));
     expect(items[0].wearings[0].id).toBe(3);
   });

@@ -3,12 +3,13 @@
 Browse and search fragrances, open a fragrance's source characteristics and
 personal impressions, and read its bottles, samples, wearing history, and average
 rating. Create fragrances and edit their basic fields, source characteristics,
-and personal impressions. Choose between the light book and the night herbarium. The first visit
+and personal impressions. Add, edit, archive, restore, and delete bottles and samples.
+Choose between the light book and the night herbarium. The first visit
 uses the light book; the selected appearance is remembered in this browser when
 local storage is available.
 
-Collection items and wearings are currently read-only in this interface. Manage
-them, or delete records, through the API's `/docs`.
+Wearings are currently read-only in this interface. Manage them, or delete
+fragrance cards, through the API's `/docs`.
 
 Use **Add a fragrance** in the collection. In a fragrance, use **Edit fragrance**
 for its brand, name, and concentration, or **Edit** within the source and personal
@@ -20,6 +21,12 @@ are omitted from PATCH requests.
 Errors keep the form input in place. Leaving the page with unsaved changes asks
 for confirmation. If a connection fails while saving, the result may be unknown:
 check the fragrance before retrying. A theme change keeps the open form and input.
+
+In **Bottles & samples**, add an item or use its **Edit**, **Archive**, or
+**Restore** action. New items start active. Optional volume and acquisition date
+can be cleared during editing. Archived items and their wearing history remain
+visible. Deletion asks for confirmation; the API prevents deleting items with
+wearings. Archive those items to preserve their history.
 
 ## Run locally
 
@@ -75,6 +82,7 @@ integration step: the server must forward `/api/*` to FastAPI and return
 - `src/app`: application shell, page routes, and appearance selection.
 - `src/api`: API response types, HTTP requests, cancellation, and request state.
 - `src/features/perfumes`: collection and fragrance detail components.
+- `src/features/collection-items`: bottle and sample forms and item actions.
 - `src/components`: loading, errors, save state, and unsaved-change confirmation.
 - `src/styles` and `src/assets`: both visual worlds and local artwork.
 

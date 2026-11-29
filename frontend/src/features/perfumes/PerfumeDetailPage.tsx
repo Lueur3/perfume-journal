@@ -10,6 +10,7 @@ import { CollectionHistory } from './CollectionHistory';
 import { CharacteristicsForm } from './CharacteristicsForm';
 import { PerfumeForm } from './PerfumeForm';
 import { FormNavigation, useFormNavigation } from '../../components/FormNavigation';
+import { CollectionItems } from '../collection-items/CollectionItems';
 
 export function PerfumeDetailPage() {
   const { perfumeId = '' } = useParams();
@@ -18,7 +19,7 @@ export function PerfumeDetailPage() {
 
 function Detail({ id }: { id: string }) {
   const { resource, retry, updateData } = useResource<PerfumeDetails>(`/perfumes/${encodeURIComponent(id)}`);
-  const [editing, setEditing] = useState<'basic' | 'source' | 'personal' | null>(null);
+  const [editing, setEditing] = useState<'basic' | 'source' | 'personal' | 'items' | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
@@ -26,7 +27,7 @@ function Detail({ id }: { id: string }) {
   const previousEditor = useRef(editing);
 
   useEffect(() => {
-    if (editing === null && previousEditor.current !== null) {
+    if (editing === null && previousEditor.current !== null && previousEditor.current !== 'items') {
       document.querySelector<HTMLButtonElement>(`[data-edit="${previousEditor.current}"]`)?.focus();
     }
     previousEditor.current = editing;
@@ -38,7 +39,7 @@ function Detail({ id }: { id: string }) {
     setNotice(message);
   }
 
-  function openEditor(kind: 'basic' | 'source' | 'personal') {
+  function openEditor(kind: 'basic' | 'source' | 'personal' | 'items') {
     setNotice('');
     setDirty(false);
     setEditing(kind);
@@ -95,6 +96,15 @@ function Detail({ id }: { id: string }) {
             updateData((current) => ({ ...current, personal }));
             finishEditing('Personal impressions saved.');
           }} /> : undefined} />
+      <CollectionItems perfumeId={resource.data.id} items={resource.data.collection_items}
+        disabled={editing !== null} onEditingChange={(active) => active ? openEditor('items') : finishEditing()}
+        onDirtyChange={setDirty} onSavingChange={setSaving}
+        onCreated={(item) => updateData((current) => ({ ...current,
+          collection_items: [...current.collection_items, { ...item, wearings: [] }] }))}
+        onUpdated={(item) => updateData((current) => ({ ...current,
+          collection_items: current.collection_items.map((entry) => entry.id === item.id ? { ...entry, ...item } : entry) }))}
+        onDeleted={(itemId) => updateData((current) => ({ ...current,
+          collection_items: current.collection_items.filter((item) => item.id !== itemId) }))} />
       <CollectionHistory items={resource.data.collection_items} />
     </>}
     <FormNavigation blocker={navigation.blocker} saving={saving} />
