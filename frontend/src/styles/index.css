@@ -32,8 +32,8 @@ button:disabled { cursor: not-allowed; }
 .item-toolbar { justify-content: space-between; margin-bottom: 12px; }
 .collection-item { border-bottom: 1px solid var(--faint); padding-bottom: 12px; }
 .collection-item .item-row { border-bottom: 0; }
-.item-editor { max-width: 700px; margin: 10px 0 24px; }
-.item-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.item-editor, .wearing-editor { max-width: 700px; margin: 10px 0 24px; }
+.item-form-grid, .wearing-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .item-status-feedback { margin-top: 12px; font: 13px/1.7 var(--ui); }
 .item-status-feedback .button { margin-top: 12px; }
 .item-notice { color: var(--ink); font: 13px/1.7 var(--ui); }
@@ -42,6 +42,14 @@ button:disabled { cursor: not-allowed; }
 .leave-dialog .error { margin-bottom: 20px; }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+.journal-entry { border-bottom: 1px solid var(--faint); padding-bottom: 12px; }
+.journal-entry .history-row { border-bottom: 0; }
+.journal-filters { border-block: 1px solid var(--faint); padding: 18px 0; margin-bottom: 25px; }
+.period-fields { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.period-fields .form-field { flex: 1 1 180px; }
+.wearing-time summary { min-height: 44px; cursor: pointer; font: 13px/1.7 var(--ui); color: var(--wine); padding: 10px 0; }
+.refresh-error { border-left: 2px solid var(--wine); padding: 12px 16px; margin-bottom: 22px; font: 14px/1.7 var(--ui); }
+.refresh-error .button { margin-top: 12px; }
 
 @media (max-width: 760px) {
   .history-observation { grid-column: 2; grid-row: 1 / 3; }
@@ -49,5 +57,5 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 }
 @media (max-width: 480px) {
   .detail-hero { grid-template-columns: minmax(0, 1fr) 70px; }
-  .item-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .item-form-grid, .wearing-form-grid { grid-template-columns: minmax(0, 1fr); }
 }

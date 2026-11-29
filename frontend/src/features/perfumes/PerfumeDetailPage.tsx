@@ -6,7 +6,7 @@ import { Loading, RequestError } from '../../components/RequestState';
 import woodStudy from '../../assets/wood-study.svg';
 import foliageStudy from '../../assets/foliage-study.svg';
 import { Characteristics } from './Characteristics';
-import { CollectionHistory } from './CollectionHistory';
+import { WearingJournal } from '../wearings/WearingJournal';
 import { CharacteristicsForm } from './CharacteristicsForm';
 import { PerfumeForm } from './PerfumeForm';
 import { FormNavigation, useFormNavigation } from '../../components/FormNavigation';
@@ -18,16 +18,18 @@ export function PerfumeDetailPage() {
 }
 
 function Detail({ id }: { id: string }) {
-  const { resource, retry, updateData } = useResource<PerfumeDetails>(`/perfumes/${encodeURIComponent(id)}`);
-  const [editing, setEditing] = useState<'basic' | 'source' | 'personal' | 'items' | null>(null);
+  const { resource, retry, updateData, refreshing, refreshError } = useResource<PerfumeDetails>(`/perfumes/${encodeURIComponent(id)}`);
+  const [editing, setEditing] = useState<'basic' | 'source' | 'personal' | 'items' | 'wearings' | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const navigation = useFormNavigation(dirty, saving);
   const previousEditor = useRef(editing);
+  const editDisabled = editing !== null || refreshing || Boolean(refreshError);
 
   useEffect(() => {
-    if (editing === null && previousEditor.current !== null && previousEditor.current !== 'items') {
+    if (editing === null && previousEditor.current !== null && previousEditor.current !== 'items'
+      && previousEditor.current !== 'wearings') {
       document.querySelector<HTMLButtonElement>(`[data-edit="${previousEditor.current}"]`)?.focus();
     }
     previousEditor.current = editing;
@@ -39,7 +41,7 @@ function Detail({ id }: { id: string }) {
     setNotice(message);
   }
 
-  function openEditor(kind: 'basic' | 'source' | 'personal' | 'items') {
+  function openEditor(kind: 'basic' | 'source' | 'personal' | 'items' | 'wearings') {
     setNotice('');
     setDirty(false);
     setEditing(kind);
@@ -63,7 +65,7 @@ function Detail({ id }: { id: string }) {
           <div className="hero-sub"><span>{resource.data.concentration ?? 'Concentration not recorded'}</span>
             <span className="dot" aria-hidden="true" /><span>{resource.data.average_rating === null
               ? 'No ratings yet' : `Average rating ${Number(resource.data.average_rating.toFixed(1))} / 10`}</span></div>
-          {!editing && <div className="hero-actions"><button className="text-action" type="button" data-edit="basic"
+          {!editing && <div className="hero-actions"><button className="text-action" type="button" data-edit="basic" disabled={editDisabled}
             onClick={() => openEditor('basic')}>Edit fragrance</button></div>}
         </div>
         <figure className="engraving" aria-hidden="true">
@@ -73,6 +75,11 @@ function Detail({ id }: { id: string }) {
         </figure>
       </div>
       {notice && <p className="notice" role="status">{notice}</p>}
+      {refreshing && <p className="notice" role="status">Updating history and average rating…</p>}
+      {refreshError && <div className="refresh-error" role="alert">
+        <p>The latest history and average rating could not be loaded. This view may be out of date.</p>
+        <button className="button" type="button" onClick={retry}>Reload details</button>
+      </div>}
       {editing === 'basic' && <section className="basic-editor" aria-labelledby="basic-edit-title">
         <h2 id="basic-edit-title">Edit catalogue entry</h2>
         <PerfumeForm initial={resource.data} id={resource.data.id} onDirtyChange={setDirty} onSavingChange={setSaving}
@@ -83,7 +90,7 @@ function Detail({ id }: { id: string }) {
       </section>}
       <div className="flourish" aria-hidden="true">❧</div>
       <Characteristics source={resource.data.source} personal={resource.data.personal} onEdit={openEditor}
-        editDisabled={editing !== null}
+        editDisabled={editDisabled}
         sourceForm={editing === 'source' ? <CharacteristicsForm kind="source" perfumeId={resource.data.id}
           initial={resource.data.source} onDirtyChange={setDirty} onSavingChange={setSaving}
           onCancel={() => finishEditing()} onSaved={(source) => {
@@ -97,7 +104,7 @@ function Detail({ id }: { id: string }) {
             finishEditing('Personal impressions saved.');
           }} /> : undefined} />
       <CollectionItems perfumeId={resource.data.id} items={resource.data.collection_items}
-        disabled={editing !== null} onEditingChange={(active) => active ? openEditor('items') : finishEditing()}
+        disabled={editDisabled} onEditingChange={(active) => active ? openEditor('items') : finishEditing()}
         onDirtyChange={setDirty} onSavingChange={setSaving}
         onCreated={(item) => updateData((current) => ({ ...current,
           collection_items: [...current.collection_items, { ...item, wearings: [] }] }))}
@@ -105,7 +112,9 @@ function Detail({ id }: { id: string }) {
           collection_items: current.collection_items.map((entry) => entry.id === item.id ? { ...entry, ...item } : entry) }))}
         onDeleted={(itemId) => updateData((current) => ({ ...current,
           collection_items: current.collection_items.filter((item) => item.id !== itemId) }))} />
-      <CollectionHistory items={resource.data.collection_items} />
+      <WearingJournal items={resource.data.collection_items} disabled={editDisabled}
+        onEditingChange={(active) => active ? openEditor('wearings') : finishEditing()}
+        onDirtyChange={setDirty} onSavingChange={setSaving} onChanged={retry} />
     </>}
     <FormNavigation blocker={navigation.blocker} saving={saving} />
   </>;

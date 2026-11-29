@@ -5,7 +5,7 @@ import { FormFeedback } from '../../components/FormFeedback';
 import { useSave } from '../../components/useSave';
 import { acquisitionDate } from '../perfumes/format';
 import { CollectionItemForm } from './CollectionItemForm';
-import { DeleteItemDialog } from './DeleteItemDialog';
+import { DeleteConfirmation } from '../../components/DeleteConfirmation';
 
 type Action = { kind: 'create' } | { kind: 'edit' | 'delete' | 'status'; item: CollectionItemDetails };
 
@@ -93,7 +93,9 @@ export function CollectionItems({ perfumeId, items, disabled, onEditingChange, o
           {!saving && error && <button className="button" type="button" onClick={() => finish()}>Dismiss</button>}
         </div>}
       </article>) : <p className="unknown">No bottles or samples recorded.</p>}</div>
-    {action?.kind === 'delete' && <DeleteItemDialog item={action.item} saving={saving} error={error}
+    {action?.kind === 'delete' && <DeleteConfirmation title={`Delete ${action.item.kind} no. ${action.item.id}?`}
+      description="This cannot be undone. Only items without wearing history can be deleted. To keep an item and its history, archive it instead."
+      keepLabel="Keep item" deleteLabel="Delete item" saving={saving} error={error}
       onCancel={() => finish()} onConfirm={() => {
         const id = action.item.id;
         void submit(() => deleteCollectionItem(id), () => { onDeleted(id); finish('Item deleted.'); });

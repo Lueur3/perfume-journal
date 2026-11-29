@@ -33,6 +33,8 @@ export interface Wearing {
   comment: string | null;
 }
 
+export type WearingInput = Omit<Wearing, 'id' | 'collection_item_id'>;
+
 export interface CollectionItem {
   id: number;
   perfume_id: number;

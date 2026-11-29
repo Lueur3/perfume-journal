@@ -2,7 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { CollectionItemDetails, PerfumePersonal, PerfumeSource } from '../../api/types';
 import { Characteristics } from './Characteristics';
-import { CollectionHistory } from './CollectionHistory';
+import { WearingHistory } from '../wearings/WearingHistory';
+import { wearingHistory } from '../wearings/history';
 
 const emptySource: PerfumeSource = {
   sillage: null, longevity: null, seasons: null, times_of_day: null, url: null,
@@ -40,7 +41,7 @@ describe('wearing history', () => {
         { id: 4, collection_item_id: 2, worn_at: '2026-11-12T12:00:00Z', rating: null, comment: 'Later entry' },
       ],
     }];
-    const html = renderToStaticMarkup(<CollectionHistory items={items} />);
+    const html = renderToStaticMarkup(<WearingHistory history={wearingHistory(items)} />);
     expect(html).toContain('Archived');
     expect(html).toContain('Not rated');
     expect(html.indexOf('Later entry')).toBeLessThan(html.indexOf('Earlier entry'));

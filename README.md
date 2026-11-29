@@ -71,7 +71,7 @@ describes the endpoints, fields, and validation rules.
 
 The web interface supports browsing and searching the collection, reading history,
 creating fragrances, editing their basic fields and characteristics, and managing
-bottles and samples. It has light and dark themes. Manage wearings and delete
+bottles, samples, and wearing entries. It has light and dark themes. Delete
 fragrance cards through the API documentation.
 
 With the API running, use a second terminal:

@@ -4,12 +4,12 @@ Browse and search fragrances, open a fragrance's source characteristics and
 personal impressions, and read its bottles, samples, wearing history, and average
 rating. Create fragrances and edit their basic fields, source characteristics,
 and personal impressions. Add, edit, archive, restore, and delete bottles and samples.
+Record wearings, correct or delete journal entries, and view a period of history.
 Choose between the light book and the night herbarium. The first visit
 uses the light book; the selected appearance is remembered in this browser when
 local storage is available.
 
-Wearings are currently read-only in this interface. Manage them, or delete
-fragrance cards, through the API's `/docs`.
+Delete fragrance cards through the API's `/docs`.
 
 Use **Add a fragrance** in the collection. In a fragrance, use **Edit fragrance**
 for its brand, name, and concentration, or **Edit** within the source and personal
@@ -27,6 +27,19 @@ In **Bottles & samples**, add an item or use its **Edit**, **Archive**, or
 can be cleared during editing. Archived items and their wearing history remain
 visible. Deletion asks for confirmation; the API prevents deleting items with
 wearings. Archive those items to preserve their history.
+
+In **Wearing journal**, record a wearing against an active item, or edit or delete
+an existing entry. Entries belonging to archived items can still be corrected or
+deleted. Choose a date first; **Adjust time of day** exposes the local time. New
+entries use the current time unless adjusted. Editing a rating or observation
+keeps the recorded timestamp. Blank optional fields clear the rating or comment.
+
+**From date** and **Through date** select local calendar days, including the whole
+last day. **All dates** clears the period. This filters the complete history
+already loaded in the fragrance; the average rating still uses all rated entries.
+After a journal change, history and average rating are read again from the API.
+If that refresh fails, the saved change is not submitted again: use **Reload
+details** before continuing to edit.
 
 ## Run locally
 
@@ -83,6 +96,7 @@ integration step: the server must forward `/api/*` to FastAPI and return
 - `src/api`: API response types, HTTP requests, cancellation, and request state.
 - `src/features/perfumes`: collection and fragrance detail components.
 - `src/features/collection-items`: bottle and sample forms and item actions.
+- `src/features/wearings`: journal forms, date handling, periods, and history.
 - `src/components`: loading, errors, save state, and unsaved-change confirmation.
 - `src/styles` and `src/assets`: both visual worlds and local artwork.
 
