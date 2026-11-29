@@ -69,9 +69,10 @@ describes the endpoints, fields, and validation rules.
 
 ### Open the web interface
 
-The web interface supports browsing and searching the collection, reading
-fragrance details and history, and switching between light and dark themes.
-Editing is currently available through the API documentation.
+The web interface supports browsing and searching the collection, reading history,
+creating fragrances, and editing their basic fields and characteristics. It has
+light and dark themes. Manage collection items, wearings, and deletions through
+the API documentation.
 
 With the API running, use a second terminal:
 

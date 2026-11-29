@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router';
-import { PerfumeListPage } from '../features/perfumes/PerfumeListPage';
-import { PerfumeDetailPage } from '../features/perfumes/PerfumeDetailPage';
+import { Link, Outlet, useLocation } from 'react-router';
 
 type World = 'book' | 'herbarium';
 
@@ -48,13 +46,7 @@ export function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Navigate to="/perfumes" replace />} />
-          <Route path="/perfumes" element={<PerfumeListPage />} />
-          <Route path="/perfumes/:perfumeId" element={<PerfumeDetailPage />} />
-          <Route path="*" element={<div className="empty-state"><h1>Page not found</h1>
-            <Link className="button" to="/perfumes">The collection</Link></div>} />
-        </Routes>
+        <Outlet />
       </main>
       <footer className="colophon">
         <div className="footer-ornament" aria-hidden="true">❧</div>

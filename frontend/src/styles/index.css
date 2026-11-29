@@ -12,6 +12,22 @@ h1, .hero-brand, .card-brand, .observation p, .history-observation { overflow-wr
 .search-wrap input { border-bottom: 1px solid var(--muted); }
 .world-switch { flex-shrink: 0; }
 .history-observation p { white-space: pre-wrap; }
+.form-fields { display: grid; gap: 16px; }
+.form-fields:disabled { opacity: .75; }
+button:disabled { cursor: not-allowed; }
+.text-action:disabled { opacity: .55; }
+.error:empty { display: none; }
+[aria-invalid=true] { outline: 2px solid var(--wine); outline-offset: 2px; }
+.basic-editor { max-width: 650px; margin: 0 0 40px; }
+.basic-editor h2 { font-size: 32px; }
+.form-actions { padding-top: 5px; }
+.leave-dialog { width: min(90vw, 490px); padding: 30px; border: 1px solid var(--muted);
+  background: var(--paper); color: var(--ink); }
+.leave-dialog::backdrop { background: #0009; }
+.leave-dialog h2 { font-size: 30px; line-height: 1.2; margin-bottom: 16px; }
+.leave-dialog p { margin-bottom: 22px; }
+.collection-toolbar > .flex { justify-content: flex-end; }
+.collection-toolbar .primary { gap: 12px; }
 
 @media (max-width: 760px) {
   .history-observation { grid-column: 2; grid-row: 1 / 3; }

@@ -32,6 +32,7 @@ export function PerfumeListPage() {
       <div className="flex flex-wrap gap-3">
         <button className="button" type="submit">Search</button>
         {query && <button className="button" type="button" onClick={() => setParams({})}>Clear search</button>}
+        <Link className="button primary" to="/perfumes/new">Add a fragrance <span aria-hidden="true">＋</span></Link>
       </div>
     </form>
     <div aria-busy={resource.status === 'loading'}>

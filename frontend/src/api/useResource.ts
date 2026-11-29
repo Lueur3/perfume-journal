@@ -36,5 +36,11 @@ export function useResource<T>(path: string) {
 
   const resource: Resource<T> = result?.path === path && result.attempt === attempt
     ? result.resource : { status: 'loading' };
-  return { resource, retry: () => setAttempt((value) => value + 1) };
+  function updateData(update: (data: T) => T) {
+    setResult((current) => current?.path === path && current.attempt === attempt
+      && current.resource.status === 'ready'
+      ? { ...current, resource: { status: 'ready', data: update(current.resource.data) } }
+      : current);
+  }
+  return { resource, updateData, retry: () => setAttempt((value) => value + 1) };
 }

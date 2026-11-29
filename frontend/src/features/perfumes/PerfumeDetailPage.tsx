@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import type { PerfumeDetails } from '../../api/types';
 import { useResource } from '../../api/useResource';
@@ -7,6 +7,9 @@ import woodStudy from '../../assets/wood-study.svg';
 import foliageStudy from '../../assets/foliage-study.svg';
 import { Characteristics } from './Characteristics';
 import { CollectionHistory } from './CollectionHistory';
+import { CharacteristicsForm } from './CharacteristicsForm';
+import { PerfumeForm } from './PerfumeForm';
+import { FormNavigation, useFormNavigation } from '../../components/FormNavigation';
 
 export function PerfumeDetailPage() {
   const { perfumeId = '' } = useParams();
@@ -14,7 +17,32 @@ export function PerfumeDetailPage() {
 }
 
 function Detail({ id }: { id: string }) {
-  const { resource, retry } = useResource<PerfumeDetails>(`/perfumes/${encodeURIComponent(id)}`);
+  const { resource, retry, updateData } = useResource<PerfumeDetails>(`/perfumes/${encodeURIComponent(id)}`);
+  const [editing, setEditing] = useState<'basic' | 'source' | 'personal' | null>(null);
+  const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
+  const navigation = useFormNavigation(dirty, saving);
+  const previousEditor = useRef(editing);
+
+  useEffect(() => {
+    if (editing === null && previousEditor.current !== null) {
+      document.querySelector<HTMLButtonElement>(`[data-edit="${previousEditor.current}"]`)?.focus();
+    }
+    previousEditor.current = editing;
+  }, [editing]);
+
+  function finishEditing(message = '') {
+    setDirty(false);
+    setEditing(null);
+    setNotice(message);
+  }
+
+  function openEditor(kind: 'basic' | 'source' | 'personal') {
+    setNotice('');
+    setDirty(false);
+    setEditing(kind);
+  }
 
   useEffect(() => {
     document.title = resource.status === 'ready'
@@ -34,6 +62,8 @@ function Detail({ id }: { id: string }) {
           <div className="hero-sub"><span>{resource.data.concentration ?? 'Concentration not recorded'}</span>
             <span className="dot" aria-hidden="true" /><span>{resource.data.average_rating === null
               ? 'No ratings yet' : `Average rating ${Number(resource.data.average_rating.toFixed(1))} / 10`}</span></div>
+          {!editing && <div className="hero-actions"><button className="text-action" type="button" data-edit="basic"
+            onClick={() => openEditor('basic')}>Edit fragrance</button></div>}
         </div>
         <figure className="engraving" aria-hidden="true">
           <img className="book-plate" src={woodStudy} alt="" width="260" height="290" />
@@ -41,9 +71,32 @@ function Detail({ id }: { id: string }) {
           <figcaption><span className="day-caption">A study in wood</span><span className="night-caption">Studies in foliage</span></figcaption>
         </figure>
       </div>
+      {notice && <p className="notice" role="status">{notice}</p>}
+      {editing === 'basic' && <section className="basic-editor" aria-labelledby="basic-edit-title">
+        <h2 id="basic-edit-title">Edit catalogue entry</h2>
+        <PerfumeForm initial={resource.data} id={resource.data.id} onDirtyChange={setDirty} onSavingChange={setSaving}
+          onCancel={() => finishEditing()} onSaved={(value) => {
+            updateData((current) => ({ ...current, ...value }));
+            finishEditing('Fragrance updated.');
+          }} />
+      </section>}
       <div className="flourish" aria-hidden="true">❧</div>
-      <Characteristics source={resource.data.source} personal={resource.data.personal} />
+      <Characteristics source={resource.data.source} personal={resource.data.personal} onEdit={openEditor}
+        editDisabled={editing !== null}
+        sourceForm={editing === 'source' ? <CharacteristicsForm kind="source" perfumeId={resource.data.id}
+          initial={resource.data.source} onDirtyChange={setDirty} onSavingChange={setSaving}
+          onCancel={() => finishEditing()} onSaved={(source) => {
+            updateData((current) => ({ ...current, source }));
+            finishEditing('Source characteristics saved.');
+          }} /> : undefined}
+        personalForm={editing === 'personal' ? <CharacteristicsForm kind="personal" perfumeId={resource.data.id}
+          initial={resource.data.personal} onDirtyChange={setDirty} onSavingChange={setSaving}
+          onCancel={() => finishEditing()} onSaved={(personal) => {
+            updateData((current) => ({ ...current, personal }));
+            finishEditing('Personal impressions saved.');
+          }} /> : undefined} />
       <CollectionHistory items={resource.data.collection_items} />
     </>}
+    <FormNavigation blocker={navigation.blocker} saving={saving} />
   </>;
 }

@@ -10,6 +10,8 @@ export interface Perfume {
   concentration: string | null;
 }
 
+export type PerfumeInput = Omit<Perfume, 'id'>;
+
 export interface PerfumeSource {
   sillage: Sillage | null;
   longevity: Longevity | null;
