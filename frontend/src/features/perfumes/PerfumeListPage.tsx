@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { perfumesPath } from '../../api/client';
 import type { Perfume } from '../../api/types';
 import { useResource } from '../../api/useResource';
@@ -7,19 +7,29 @@ import { Loading, RequestError } from '../../components/RequestState';
 
 export function PerfumeListPage() {
   const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [deletedNotice, setDeletedNotice] = useState(location.state?.notice === 'fragrance-deleted');
   const query = params.get('q')?.trim() ?? '';
   const { resource, retry } = useResource<Perfume[]>(perfumesPath(query));
 
   useEffect(() => { document.title = 'The collection — Perfume Journal'; }, []);
+  useEffect(() => {
+    if (location.state?.notice === 'fragrance-deleted') {
+      navigate(location.pathname + location.search, { replace: true, state: null });
+    }
+  }, [location.state, location.pathname, location.search, navigate]);
 
   return <>
     <div className="collection-heading">
       <p className="eyebrow">The personal catalogue</p><h1>The collection</h1>
       <p className="lede">Fragrances gathered. Impressions kept.</p>
     </div>
+    {deletedNotice && <p className="notice" role="status">Fragrance deleted.</p>}
     <form className="collection-toolbar" role="search" onSubmit={(event) => {
       event.preventDefault();
       const value = String(new FormData(event.currentTarget).get('q') ?? '').trim();
+      setDeletedNotice(false);
       setParams(value ? { q: value } : {});
     }}>
       <div className="search-wrap">

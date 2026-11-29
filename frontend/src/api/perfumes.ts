@@ -7,6 +7,13 @@ export function savePerfume(data: PerfumeInput, id?: number) {
   });
 }
 
+export function deletePerfume(id: number) {
+  return requestJson<void>(`/perfumes/${id}`, { method: 'DELETE', messages: {
+    conflict: 'This fragrance still has bottles or samples. Archived items also prevent deletion. Keep the card to preserve their history.',
+    uncertain: 'Deletion could not be confirmed. Check the collection before trying again.',
+  } });
+}
+
 export function saveSource(id: number, data: Partial<PerfumeSource>) {
   return requestJson<PerfumeSource>(`/perfumes/${id}/source`, { method: 'PATCH', data });
 }

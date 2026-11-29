@@ -71,8 +71,8 @@ describes the endpoints, fields, and validation rules.
 
 The web interface supports browsing and searching the collection, reading history,
 creating fragrances, editing their basic fields and characteristics, and managing
-bottles, samples, and wearing entries. It has light and dark themes. Delete
-fragrance cards through the API documentation.
+bottles, samples, and wearing entries. Fragrance cards without collection items
+can be deleted with confirmation. The interface has light and dark themes.
 
 With the API running, use a second terminal:
 
@@ -82,11 +82,18 @@ npm ci
 npm run dev
 ```
 
-Node.js 22.12 or later on the 22.x release line is required. Open the address
+Use Node.js 22.x (22.12 or later) for the tested local setup. Open the address
 printed by Vite, normally `http://127.0.0.1:5173`. See the
 [frontend guide](frontend/README.md) for checks, structure, and build details.
 
 ## First use
+
+In the web interface, select **Add a fragrance**, save its brand and name, and
+add a bottle or sample inside the new card. Use **Record a wearing** to add a
+journal entry. Source characteristics and personal impressions can be edited
+independently in their own blocks. The interface is currently in English.
+
+### Through the API
 
 In `/docs`, expand an operation, select **Try it out**, enter its parameters and
 JSON body, then select **Execute**.

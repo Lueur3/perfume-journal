@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
+import { deletePerfume } from '../../api/perfumes';
 import type { PerfumeDetails } from '../../api/types';
 import { useResource } from '../../api/useResource';
 import { Loading, RequestError } from '../../components/RequestState';
@@ -11,6 +12,8 @@ import { CharacteristicsForm } from './CharacteristicsForm';
 import { PerfumeForm } from './PerfumeForm';
 import { FormNavigation, useFormNavigation } from '../../components/FormNavigation';
 import { CollectionItems } from '../collection-items/CollectionItems';
+import { DeleteConfirmation } from '../../components/DeleteConfirmation';
+import { useSave } from '../../components/useSave';
 
 export function PerfumeDetailPage() {
   const { perfumeId = '' } = useParams();
@@ -19,11 +22,13 @@ export function PerfumeDetailPage() {
 
 function Detail({ id }: { id: string }) {
   const { resource, retry, updateData, refreshing, refreshError } = useResource<PerfumeDetails>(`/perfumes/${encodeURIComponent(id)}`);
-  const [editing, setEditing] = useState<'basic' | 'source' | 'personal' | 'items' | 'wearings' | null>(null);
+  const [editing, setEditing] = useState<'basic' | 'source' | 'personal' | 'items' | 'wearings' | 'delete' | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const navigation = useFormNavigation(dirty, saving);
+  const navigate = useNavigate();
+  const deletion = useSave(setSaving);
   const previousEditor = useRef(editing);
   const editDisabled = editing !== null || refreshing || Boolean(refreshError);
 
@@ -41,7 +46,7 @@ function Detail({ id }: { id: string }) {
     setNotice(message);
   }
 
-  function openEditor(kind: 'basic' | 'source' | 'personal' | 'items' | 'wearings') {
+  function openEditor(kind: 'basic' | 'source' | 'personal' | 'items' | 'wearings' | 'delete') {
     setNotice('');
     setDirty(false);
     setEditing(kind);
@@ -66,7 +71,9 @@ function Detail({ id }: { id: string }) {
             <span className="dot" aria-hidden="true" /><span>{resource.data.average_rating === null
               ? 'No ratings yet' : `Average rating ${Number(resource.data.average_rating.toFixed(1))} / 10`}</span></div>
           {!editing && <div className="hero-actions"><button className="text-action" type="button" data-edit="basic" disabled={editDisabled}
-            onClick={() => openEditor('basic')}>Edit fragrance</button></div>}
+            onClick={() => openEditor('basic')}>Edit fragrance</button>
+            <button className="text-action delete-fragrance-action" type="button" data-edit="delete" disabled={editDisabled}
+              onClick={() => { deletion.setError(null); openEditor('delete'); }}>Delete fragrance</button></div>}
         </div>
         <figure className="engraving" aria-hidden="true">
           <img className="book-plate" src={woodStudy} alt="" width="260" height="290" />
@@ -115,6 +122,15 @@ function Detail({ id }: { id: string }) {
       <WearingJournal items={resource.data.collection_items} disabled={editDisabled}
         onEditingChange={(active) => active ? openEditor('wearings') : finishEditing()}
         onDirtyChange={setDirty} onSavingChange={setSaving} onChanged={retry} />
+      {editing === 'delete' && <DeleteConfirmation title="Delete fragrance?"
+        description={`Delete ${resource.data.brand} — ${resource.data.name}, including its source characteristics and personal impressions? This cannot be undone. The fragrance must have no bottles or samples, including archived items.`}
+        keepLabel="Keep fragrance" deleteLabel="Delete fragrance" saving={deletion.saving} error={deletion.error}
+        onCancel={() => finishEditing()} onConfirm={() => {
+          void deletion.submit(() => deletePerfume(resource.data.id), () => {
+            navigation.allowNextNavigation();
+            navigate('/perfumes', { replace: true, state: { notice: 'fragrance-deleted' } });
+          });
+        }} />}
     </>}
     <FormNavigation blocker={navigation.blocker} saving={saving} />
   </>;

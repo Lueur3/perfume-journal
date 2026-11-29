@@ -21,7 +21,8 @@ button:disabled { cursor: not-allowed; }
 .basic-editor { max-width: 650px; margin: 0 0 40px; }
 .basic-editor h2 { font-size: 32px; }
 .form-actions { padding-top: 5px; }
-.leave-dialog { width: min(90vw, 490px); padding: 30px; border: 1px solid var(--muted);
+.leave-dialog { width: min(90vw, 490px); margin: auto; max-height: calc(100dvh - 40px); overflow: auto;
+  padding: 30px; border: 1px solid var(--muted);
   background: var(--paper); color: var(--ink); }
 .leave-dialog::backdrop { background: #0009; }
 .leave-dialog h2 { font-size: 30px; line-height: 1.2; margin-bottom: 16px; }
@@ -40,6 +41,8 @@ button:disabled { cursor: not-allowed; }
 .item-notice:not(:empty) { border-left: 2px solid var(--wine); padding: 8px 15px; margin-bottom: 20px; }
 .danger { color: var(--wine); border-color: var(--wine); }
 .leave-dialog .error { margin-bottom: 20px; }
+.leave-dialog p { overflow-wrap: anywhere; }
+.delete-fragrance-action { margin-inline-start: 12px; padding-inline-start: 20px; border-inline-start: 1px solid var(--faint); }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .journal-entry { border-bottom: 1px solid var(--faint); padding-bottom: 12px; }
@@ -58,4 +61,5 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 @media (max-width: 480px) {
   .detail-hero { grid-template-columns: minmax(0, 1fr) 70px; }
   .item-form-grid, .wearing-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .delete-fragrance-action { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
 }
