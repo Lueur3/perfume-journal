@@ -10,6 +10,7 @@ from sqlalchemy import (
     SmallInteger,
     Text,
     UniqueConstraint,
+    false,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -135,3 +136,38 @@ class Wearing(Base):
     worn_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     rating: Mapped[int | None] = mapped_column(SmallInteger)
     comment: Mapped[str | None] = mapped_column(Text)
+
+
+class Note(Base):
+    __tablename__ = "notes"
+
+    __table_args__ = (UniqueConstraint("name_key", name="uq_notes_name_key"),)
+
+    id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
+    name: Mapped[str] = mapped_column(Text)
+    name_key: Mapped[str] = mapped_column(Text)
+    is_verified: Mapped[bool] = mapped_column(server_default=false())
+
+
+class PerfumeNote(Base):
+    __tablename__ = "perfume_notes"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "perfume_id",
+            "note_id",
+            "level",
+            name="uq_perfume_note_level",
+            postgresql_nulls_not_distinct=True,
+        ),
+        CheckConstraint(
+            "level IN ('top', 'heart', 'base')", name="ck_perfume_notes_level"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE")
+    )
+    note_id: Mapped[int] = mapped_column(ForeignKey("notes.id", ondelete="RESTRICT"))
+    level: Mapped[str | None] = mapped_column(Text)

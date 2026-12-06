@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from perfume_journal.config import get_database_url
 from perfume_journal.routes.collection_items import router as item_router
+from perfume_journal.routes.notes import router as notes_router
 from perfume_journal.routes.perfumes import router as perfume_router
 from perfume_journal.routes.wearings import router as wearing_router
 
@@ -25,3 +26,4 @@ app = FastAPI(title="Perfume Journal", lifespan=lifespan)
 app.include_router(perfume_router)
 app.include_router(item_router)
 app.include_router(wearing_router)
+app.include_router(notes_router)

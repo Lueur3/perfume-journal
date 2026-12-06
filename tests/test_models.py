@@ -267,3 +267,28 @@ def test_perfume_source_update_invalid_url() -> None:
 def test_perfume_personal_update_invalid_longevity_hours(invalid_hours: float) -> None:
     with pytest.raises(ValidationError):
         mdl.PerfumePersonalUpdate.model_validate({"longevity_hours": invalid_hours})
+
+
+def test_correct_note_create() -> None:
+    note = mdl.NoteCreate.model_validate({"name": "Bergamot"})
+
+    assert note.name == "Bergamot"
+
+
+def test_note_create_strips_name() -> None:
+    note = mdl.NoteCreate.model_validate({"name": "  Bergamot  "})
+
+    assert note.name == "Bergamot"
+
+
+def test_note_create_rejects_blank_name() -> None:
+    with pytest.raises(ValidationError):
+        mdl.NoteCreate.model_validate({"name": "   "})
+
+
+def test_correct_note() -> None:
+    note = mdl.Note.model_validate({"id": 1, "name": "Bergamot", "is_verified": False})
+
+    assert note.id == 1
+    assert note.name == "Bergamot"
+    assert note.is_verified is False

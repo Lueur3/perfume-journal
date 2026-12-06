@@ -152,3 +152,12 @@ class PerfumeDetails(Perfume):
     average_rating: float | None
     source: PerfumeSource
     personal: PerfumePersonal
+
+
+class NoteCreate(BaseModel):
+    name: CleanString
+
+
+class Note(NoteCreate):
+    id: int
+    is_verified: bool

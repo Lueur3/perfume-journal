@@ -2,6 +2,10 @@ class DuplicatePerfumeError(Exception):
     pass
 
 
+class DuplicateNoteError(Exception):
+    pass
+
+
 class PerfumeNotFoundError(Exception):
     pass
 
